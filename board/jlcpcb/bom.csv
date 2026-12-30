@@ -1,0 +1,41 @@
+Comment,Designator,Footprint,LCSC Part #,Qty,Manufacturer,MPN,Description
+10uF 0805,C1,C_0805_2012Metric,C15850,1,Samsung,CL21A106KAYNNNE,5 V bulk at regulator input
+100nF 0603,"C2,C4,C6,C8,C9,C35,C36,C37,C102,C202,C302,C402,C502,C602,C702,C802",C_0603_1608Metric,C14663,16,YAGEO,CC0603KRX7R9BB104,"16 parts, several uses (see gen/design.py)"
+4.7uF 0805,C3,C_0805_2012Metric,C1779,1,Samsung,CL21A475KAQNNNE,"3.3 V regulator output capacitor (ST: 4.7 uF; whole rail stays <= 22 uF, the range ST shows as stable)"
+2.2uF 0805,C5,C_0805_2012Metric,C19110,1,Samsung,CL21B225KAFNNNE,ESP32 module bulk (the module has 12.4 uF inside; rail total kept <= 22 uF for the LDL1117)
+1uF 0603,C7,C_0603_1608Metric,C15849,1,Samsung,CL10A105KB8NNNC,"EN RC delay (Espressif: R = 10 k, C = 1 uF)"
+220nF 0603,C38,C_0603_1608Metric,C21120,1,Samsung,CL10B224KA8NNNC,"One-shot timing capacitor (X7R, between Cext and Rext/Cext)"
+47pF 0603,"C101,C201,C301,C401,C501,C601,C701,C801",C_0603_1608Metric,C1671,8,Samsung,CL10C470JB8NNNC,per channel: sense filter (about 10 us with the divider)
+LTST-S220KRKT,D1,LED_LiteOn_LTST-S220_SideView,C284935,1,Lite-On,LTST-S220KRKT,"Power light, red, side-view at the left board edge (3.3 V present; on no chip pin)"
+LTST-S220TBKT-5A,D2,LED_LiteOn_LTST-S220_SideView,C284936,1,Lite-On,LTST-S220TBKT-5A,"Status light, blue, side-view at the left board edge, on GPIO2 (same meaning as today; the firmware can dim it)"
+BAT54C,D3,SOT-23,C37704,1,Nexperia,"BAT54C,215","Schottky pair, both anodes on EN, cathode on Q1 collector: Q1 can pull EN low, nothing can flow from Q1 into EN"
+SD12T1G,"D101,D201,D301,D401,D501,D601,D701,D801",D_SOD-323,C46967,8,onsemi,SD12T1G,"per channel: surge/ESD clamp, 12 V working, one-way (cathode on the wire)"
+1N4148WS,"D102,D202,D302,D402,D502,D602,D702,D802",D_SOD-323,C2128,8,Jiangsu Changjing (CJ),1N4148WS,"per channel: pull-up diode, anode on +5V: blocks any current from the wire into the +5V rail"
+MF-MSMF075-2,F1,Fuse_1812_4532Metric,C84140,1,Bourns,MF-MSMF075-2,"Resettable fuse 0.75 A hold / 1.5 A trip, 13.2 V"
+DS1129-02-S80BP,"J1,J2",RJ45_1x4_Connfly_DS1129-02-S80BP_Horizontal,C77852,2,CONNFLY Elec,DS1129-02-S80BP,"RJ45 block, 4 jacks side by side in one metal housing (on GND), latch at the board, no lights, no magnetics; all through-hole: 32 pins + 5 metal legs to solder, 2 plastic locating pegs. In every jack: pin 8 = damper data, pin 6 = GND"
+TYPE-C-31-M-48,J9,USB_C_Receptacle_HRO_TYPE-C-31-M-48_NoSilk,C47817612,1,Korean Hroparts,TYPE-C-31-M-48,USB-C receptacle 16P: 5 V power in + programming
+SS8050,"Q1,Q2",SOT-23,C2150,2,JCET,SS8050,"NPN, auto-program (DTR/RTS -> EN/IO0)"
+BSS138LT1G,"Q101,Q201,Q301,Q401,Q501,Q601,Q701,Q801",SOT-23,C82045,8,onsemi,BSS138LT1G,"per channel: low-side switch (50 V): drain -> wire through Rn01, source GND, gate from the AND gate"
+5.1k 0603,"R1,R2",R_0603_1608Metric,C23186,2,UNI-ROYAL,0603WAF5101T5E,"2 parts, several uses (see gen/design.py)"
+10k 0603,"R3,R4,R9,R10,R32,R103,R109,R203,R209,R303,R309,R403,R409,R503,R509,R603,R609,R703,R709,R803,R809",R_0603_1608Metric,C25804,21,UNI-ROYAL,0603WAF1002T5E,"21 parts, several uses (see gen/design.py)"
+220R 0603,R5,R_0603_1608Metric,C22962,1,UNI-ROYAL,0603WAF2200T5E,"Power light resistor (220 R: about 6 mA through the red LED), next to D1"
+100R 0603,R6,R_0603_1608Metric,C22775,1,UNI-ROYAL,0603WAF1000T5E,"Status light resistor (100 R: about 4 mA through a typical blue LED; numbers in docs/DESIGN.md), next to the module: short stub on GPIO2"
+470R 0603,R7,R_0603_1608Metric,C23179,1,UNI-ROYAL,0603WAF4700T5E,ESP TXD0 -> CH340 RXD series resistor (Espressif recommends ~499 R)
+750R 0603,R19,R_0603_1608Metric,C23241,1,UNI-ROYAL,0603WAF7500T5E,Reset supervisor output -> EN: limits the current when U4 discharges C7 (TLV803 abs. max 5 mA)
+100k 0603,"R31,R106,R206,R306,R406,R506,R606,R706,R806",R_0603_1608Metric,C25803,9,UNI-ROYAL,0603WAF1003T5E,"9 parts, several uses (see gen/design.py)"
+33R 0603,"R101,R201,R301,R401,R501,R601,R701,R801",R_0603_1608Metric,C23140,8,UNI-ROYAL,0603WAF330JT5E,per channel: series resistor between the wire and the FET drain (drive path about as stiff as an ESP32 pin; limits surge current)
+1k 0603,"R102,R202,R302,R402,R502,R602,R702,R802",R_0603_1608Metric,C21190,8,UNI-ROYAL,0603WAF1001T5E,"per channel: gate pull-down (1 k): board without power = FET off, and a fast edge on the wire cannot lift the gate through the drain-gate capacitance (about 75 pF near 0 V)"
+470k 0603,"R104,R204,R304,R404,R504,R604,R704,R804",R_0603_1608Metric,C23178,8,UNI-ROYAL,0603WAF4703T5E,"per channel: sense divider, top (wire -> comparator input); 800 k total = the only DC load on the wire"
+330k 0603,"R105,R205,R305,R405,R505,R605,R705,R805",R_0603_1608Metric,C23137,8,UNI-ROYAL,0603WAF3303T5E,"per channel: sense divider, bottom (keeps the comparator input inside its common-mode range)"
+39k 0603,"R107,R207,R307,R407,R507,R607,R707,R807",R_0603_1608Metric,C23153,8,UNI-ROYAL,0603WAF3902T5E,"per channel: threshold divider, bottom"
+1M 0603,"R108,R208,R308,R408,R508,R608,R708,R808",R_0603_1608Metric,C22935,8,UNI-ROYAL,0603WAF1004T5E,per channel: hysteresis (comparator output -> threshold node)
+5.6k 0603,"R110,R210,R310,R410,R510,R610,R710,R810",R_0603_1608Metric,C23189,8,UNI-ROYAL,0603WAF5601T5E,"8 parts, several uses (see gen/design.py)"
+TS-1187A-B-A-B,"SW1,SW2",SW_Push_1P1T_XKB_TS-1187A,C318884,2,XKB Connection,TS-1187A-B-A-B,"2 parts, several uses (see gen/design.py)"
+ESP32-WROOM-32E-N16,U1,ESP32-WROOM-32E_NoThermalVias,C701343,1,Espressif,ESP32-WROOM-32E-N16,"Wi-Fi module, 16 MB flash, PCB antenna, chip ESP32-D0WD-V3, no PSRAM (never an R2 / PSRAM version: IO16 is a drive pin here)"
+CH340C,U2,SOIC-16_3.9x9.9mm_P1.27mm,C7464026,1,WCH,CH340C,"USB to serial bridge (programming / log port), no crystal needed"
+LDL1117S33R,U3,SOT-223-3_TabPin2,C435835,1,STMicroelectronics,LDL1117S33R,"3.3 V 1.2 A low-dropout regulator, stable with ceramic capacitors"
+TLV803SDBZR,U4,SOT-23,C132016,1,Texas Instruments,TLV803SDBZR,"Reset supervisor 2.93 V, open-drain, 200 ms - holds EN low until 3V3 is good"
+USBLC6-2SC6,U5,SOT-23-6,C7519,1,STMicroelectronics,USBLC6-2SC6,USB D+/D-/VBUS ESD protection
+SN74LVC08ADR,"U21,U22",SOIC-14_3.9x8.7mm_P1.27mm,C468253,2,Texas Instruments,SN74LVC08ADR,Quad AND: a room wire can only be pulled low while DRVn AND EN_DRV (firmware alive) are both high
+SN74LVC1G123DCTR,U23,SSOP-8_2.95x2.8mm_P0.65mm,C123302,1,Texas Instruments,SN74LVC1G123DCTR,Retriggerable one-shot: Q (EN_DRV) is high only while the firmware keeps sending heartbeat edges on B
+TL331BIDBVR,"U101,U201,U301,U401,U501,U601,U701,U801",SOT-23-5,C2877827,8,Texas Instruments,TL331BIDBVR,"per channel: wire sense comparator on +5V, fixed threshold, open-collector output. Inputs have no diode to VCC (TL331IDBVR C80942 = usable substitute)"

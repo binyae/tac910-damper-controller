@@ -1,0 +1,255 @@
+# Home Assistant package for the TAC-910 damper controller: one thermostat per room.
+#
+#   1. On the board's page, set "Topic prefix" to: tac910
+#   2. Copy this file to the "packages" folder of your Home Assistant configuration.
+#      configuration.yaml needs these two lines:
+#        homeassistant:
+#          packages: !include_dir_named packages
+#   3. Restart Home Assistant.
+#
+# Each thermostat is Off or Auto (= on), with a set temperature and a fan speed, and shows the room
+# temperature measured by the room's remote control. A new state shows only after the AC has answered
+# the board. A change made while a room is off is kept and sent when the room is turned on.
+#
+# Change the room names ("name:") as you like and delete the rooms you do not use. Leave the other lines.
+
+mqtt:
+  climate:
+    - name: "Room T1"
+      unique_id: tac910_t1
+      default_entity_id: climate.tac910_t1
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[0].remote }}"
+      mode_state_topic: tac910/ch/0/mode
+      mode_command_topic: tac910/ch/0/set/mode
+      temperature_state_topic: tac910/ch/0/temp
+      temperature_command_topic: tac910/ch/0/set/temp
+      fan_mode_state_topic: tac910/ch/0/fan
+      fan_mode_command_topic: tac910/ch/0/set/fan
+    - name: "Room T2"
+      unique_id: tac910_t2
+      default_entity_id: climate.tac910_t2
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[1].remote }}"
+      mode_state_topic: tac910/ch/1/mode
+      mode_command_topic: tac910/ch/1/set/mode
+      temperature_state_topic: tac910/ch/1/temp
+      temperature_command_topic: tac910/ch/1/set/temp
+      fan_mode_state_topic: tac910/ch/1/fan
+      fan_mode_command_topic: tac910/ch/1/set/fan
+    - name: "Room T3"
+      unique_id: tac910_t3
+      default_entity_id: climate.tac910_t3
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[2].remote }}"
+      mode_state_topic: tac910/ch/2/mode
+      mode_command_topic: tac910/ch/2/set/mode
+      temperature_state_topic: tac910/ch/2/temp
+      temperature_command_topic: tac910/ch/2/set/temp
+      fan_mode_state_topic: tac910/ch/2/fan
+      fan_mode_command_topic: tac910/ch/2/set/fan
+    - name: "Room T4"
+      unique_id: tac910_t4
+      default_entity_id: climate.tac910_t4
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[3].remote }}"
+      mode_state_topic: tac910/ch/3/mode
+      mode_command_topic: tac910/ch/3/set/mode
+      temperature_state_topic: tac910/ch/3/temp
+      temperature_command_topic: tac910/ch/3/set/temp
+      fan_mode_state_topic: tac910/ch/3/fan
+      fan_mode_command_topic: tac910/ch/3/set/fan
+    - name: "Room T5"
+      unique_id: tac910_t5
+      default_entity_id: climate.tac910_t5
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[4].remote }}"
+      mode_state_topic: tac910/ch/4/mode
+      mode_command_topic: tac910/ch/4/set/mode
+      temperature_state_topic: tac910/ch/4/temp
+      temperature_command_topic: tac910/ch/4/set/temp
+      fan_mode_state_topic: tac910/ch/4/fan
+      fan_mode_command_topic: tac910/ch/4/set/fan
+    - name: "Room T6"
+      unique_id: tac910_t6
+      default_entity_id: climate.tac910_t6
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[5].remote }}"
+      mode_state_topic: tac910/ch/5/mode
+      mode_command_topic: tac910/ch/5/set/mode
+      temperature_state_topic: tac910/ch/5/temp
+      temperature_command_topic: tac910/ch/5/set/temp
+      fan_mode_state_topic: tac910/ch/5/fan
+      fan_mode_command_topic: tac910/ch/5/set/fan
+    - name: "Room T7"
+      unique_id: tac910_t7
+      default_entity_id: climate.tac910_t7
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[6].remote }}"
+      mode_state_topic: tac910/ch/6/mode
+      mode_command_topic: tac910/ch/6/set/mode
+      temperature_state_topic: tac910/ch/6/temp
+      temperature_command_topic: tac910/ch/6/set/temp
+      fan_mode_state_topic: tac910/ch/6/fan
+      fan_mode_command_topic: tac910/ch/6/set/fan
+    - name: "Room T8"
+      unique_id: tac910_t8
+      default_entity_id: climate.tac910_t8
+      modes: ["off", "auto"]
+      fan_modes: ["auto", "low", "medium", "high"]
+      fan_mode_state_template: "{{ {'0':'low','1':'medium','2':'high','3':'auto'}.get(value, value) }}"
+      fan_mode_command_template: "{{ {'low':0,'medium':1,'high':2,'auto':3}.get(value, value) }}"
+      min_temp: 16
+      max_temp: 30
+      temp_step: 1
+      precision: 1.0
+      temperature_unit: C
+      availability_topic: tac910/status
+      current_temperature_topic: tac910/info
+      current_temperature_template: "{{ value_json.jacks[7].remote }}"
+      mode_state_topic: tac910/ch/7/mode
+      mode_command_topic: tac910/ch/7/set/mode
+      temperature_state_topic: tac910/ch/7/temp
+      temperature_command_topic: tac910/ch/7/set/temp
+      fan_mode_state_topic: tac910/ch/7/fan
+      fan_mode_command_topic: tac910/ch/7/set/fan
+
+automation:
+  - id: tac910_room_states
+    alias: "TAC-910: room states"
+    description: Passes a room's new state, sent by the board after the AC answered, on to its thermostat.
+    mode: queued
+    max: 50
+    triggers:
+      - trigger: mqtt
+        topic: tac910/state
+    variables:
+      j: "{{ trigger.payload_json if trigger.payload_json is defined and trigger.payload_json is mapping else {} }}"
+    conditions:
+      - condition: template
+        value_template: "{{ j.get('state') in ['on', 'off'] }}"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: "tac910/ch/{{ j.ch }}/mode"
+          payload: "{{ 'auto' if j.state == 'on' else 'off' }}"
+          retain: true
+      - action: mqtt.publish
+        data:
+          topic: "tac910/ch/{{ j.ch }}/temp"
+          payload: "{{ j.temp }}"
+          retain: true
+      - if: "{{ j.state == 'on' }}"
+        then:
+          - action: mqtt.publish
+            data:
+              topic: "tac910/ch/{{ j.ch }}/fan"
+              payload: "{{ j.fan }}"
+              retain: true
+
+  - id: tac910_room_command
+    alias: "TAC-910: send a room command"
+    description: Turns a thermostat change into one full command for the board.
+    mode: parallel
+    max: 30
+    triggers:
+      - trigger: mqtt
+        topic: tac910/ch/+/set/+
+    variables:
+      ch: "{{ trigger.topic.split('/')[2] | int }}"
+      field: "{{ trigger.topic.split('/')[4] }}"
+      room: "climate.tac910_t{{ ch + 1 }}"
+    actions:
+      - if: "{{ field != 'mode' and not is_state(room, 'auto') }}"
+        then:
+          # The room is off: keep the new value for the next turn-on, send nothing.
+          - action: mqtt.publish
+            data:
+              topic: "tac910/ch/{{ ch }}/{{ field }}"
+              payload: "{{ trigger.payload | float | round | int }}"
+              retain: true
+        else:
+          - if: "{{ field == 'mode' }}"
+            then:
+              # A temperature or fan speed sent together with the on / off is taken in first.
+              - delay:
+                  milliseconds: 300
+          - action: mqtt.publish
+            data:
+              topic: tac910/cmd
+              payload: >-
+                {{ {'ch': ch,
+                    'temp': (trigger.payload if field == 'temp' else state_attr(room, 'temperature')) | float(24) | round | int,
+                    'state': 'off' if field == 'mode' and trigger.payload == 'off' else 'on',
+                    'fan': (trigger.payload if field == 'fan' else {'low': 0, 'medium': 1, 'high': 2, 'auto': 3}.get(state_attr(room, 'fan_mode'), 1)) | int(1)
+                   } | to_json }}
